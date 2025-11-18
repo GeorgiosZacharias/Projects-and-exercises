@@ -9,15 +9,26 @@ namespace Products
     public class Product
     {
         public string Name{ get; set; }
-        private decimal price;
+        private decimal _price;
         public decimal Price
         {
-            get { return price; }
+            get { return _price; }
             set
             {
                 if (value < 0) throw new ArgumentException("Price cannot be negative.");
-                price = value;
+                _price = value;
             }
+        }
+
+        public Product(string name, decimal price)
+        {
+            Name = name;
+            Price = price;
+        }
+
+        public virtual void DisplayInfo()
+        {
+            Console.WriteLine($"Product Name: {Name}, Price: {Price:C}");
         }
     }
     public class Program
