@@ -39,6 +39,24 @@ namespace Products
         }
     }
 
+    class Clothing : Product, Idiscountable
+    {
+        public int Size { get; set; }
+        public Clothing(string name, decimal price, int size) : base(name, price)
+        {
+            Size = size;
+        }
+        public string GetSizeName()
+        {
+            return Size switch
+            {
+                1 => "Small",
+                2 => "Medium",
+                3 => "Large",
+                _ => "Unknown Size"
+            };
+        }
+    }
     public class Program
     {
         public static void Main(string[] args)
