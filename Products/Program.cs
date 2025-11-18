@@ -41,6 +41,7 @@ namespace Products
 
     class Clothing : Product, Idiscountable
     {
+        //more efficient to store size as int and convert to string when needed
         public int Size { get; set; }
         public Clothing(string name, decimal price, int size) : base(name, price)
         {
@@ -53,8 +54,14 @@ namespace Products
                 1 => "Small",
                 2 => "Medium",
                 3 => "Large",
-                _ => "Unknown Size"
+                _ => "Unknown Size" //catch all
             };
+        }
+
+        public override void DisplayInfo()
+        {
+            base.DisplayInfo();
+            Console.WriteLine($"Size: {GetSizeName()}");
         }
     }
     public class Program
