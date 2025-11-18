@@ -25,12 +25,20 @@ namespace Products
             Name = name;
             Price = price;
         }
-
+        //virtual method are defined in main and can be overridden in derived/children classes
         public virtual void DisplayInfo()
         {
             Console.WriteLine($"Product Name: {Name}, Price: {Price:C}");
         }
+        // doesnt need to be overridden in derived/children classes,price is not the same at the price in this class it takes them as arguments
+        public static decimal CalculateDiscount(decimal price, decimal percentage)
+        {
+            if (percentage < 0 || percentage > 100)
+                throw new ArgumentException("Percentage must be between 0 and 100.");
+            return price - (price * (percentage / 100));
+        }
     }
+
     public class Program
     {
         public static void Main(string[] args)
